@@ -1,0 +1,78 @@
+{
+  "version": "v0",
+  "trained_on": "all 8 seasons 2017-2019,2021-2025",
+  "rows": 782421,
+  "season_games": 5721,
+  "features_wp": [
+    "down",
+    "distance",
+    "yardline_100",
+    "goal_to_go",
+    "score_diff_offense",
+    "seconds_remaining_game",
+    "seconds_remaining_half",
+    "offense_is_home",
+    "offense_timeouts",
+    "defense_timeouts",
+    "receive_2h_ko",
+    "elapsed_share",
+    "diff_time_ratio",
+    "is_overtime"
+  ],
+  "features_wp_massey": [
+    "down",
+    "distance",
+    "yardline_100",
+    "goal_to_go",
+    "score_diff_offense",
+    "seconds_remaining_game",
+    "seconds_remaining_half",
+    "offense_is_home",
+    "offense_timeouts",
+    "defense_timeouts",
+    "receive_2h_ko",
+    "elapsed_share",
+    "diff_time_ratio",
+    "is_overtime",
+    "offense_spread",
+    "spread_time"
+  ],
+  "params": {
+    "objective": "binary",
+    "learning_rate": 0.05,
+    "num_leaves": 63,
+    "min_child_samples": 200,
+    "feature_fraction": 0.9,
+    "bagging_fraction": 0.9,
+    "bagging_freq": 1,
+    "verbosity": -1,
+    "seed": 53
+  },
+  "num_boost_round": 400,
+  "monotone_increasing": [
+    "score_diff_offense",
+    "diff_time_ratio",
+    "offense_spread",
+    "spread_time"
+  ],
+  "training_repo": "evanwatson04/refiner-analytics-data",
+  "training_data": "data/training/wp_training.parquet (scripts/build_wp_training.py)",
+  "loso_oof_metrics": {
+    "wp": {
+      "log_loss": 0.3387,
+      "brier": 0.1098,
+      "auc": 0.9271
+    },
+    "wp_massey": {
+      "log_loss": 0.335,
+      "brier": 0.1089,
+      "auc": 0.9285
+    },
+    "baselines": {
+      "coin_log_loss": 0.6931,
+      "massey_pwin_alone_log_loss": 0.3941
+    }
+  },
+  "label": "offense_won",
+  "weights": "w_score_diff (garbage-time down-weight, train only)"
+}
